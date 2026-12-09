@@ -1,33 +1,101 @@
-// Tab switching
-function switchTab(index) {
-  document.querySelectorAll('.code-tab').forEach((t, i) => t.classList.toggle('active', i === index));
-  document.querySelectorAll('.code-panel').forEach((p, i) => p.classList.toggle('active', i === index));
+// Copy helpers
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
 }
 
-// Copy code
-function copyCode(btn) {
-  const pre = btn.closest('.code-block').querySelector('pre');
-  navigator.clipboard.writeText(pre.textContent).then(() => {
-    btn.textContent = '已复制 ✓';
-    setTimeout(() => btn.textContent = '复制', 1500);
+function flashLabel(el: HTMLElement, done: string): void {
+  const orig = el.dataset.label ?? el.textContent ?? '';
+  el.dataset.label = orig;
+  el.textContent = done;
+  window.setTimeout(() => { el.textContent = orig; }, 1500);
+}
+
+document.addEventListener('click', (event) => {
+  const target = event.target as HTMLElement;
+
+  const copyBtn = target.closest<HTMLElement>('[data-copy-code]');
+  if (copyBtn) {
+    const pre = copyBtn.closest('.code-block')?.querySelector('pre');
+    if (pre?.textContent) {
+      copyText(pre.textContent).then((ok) => {
+        if (ok) flashLabel(copyBtn, '已复制 ✓');
+      });
+    }
+    return;
+  }
+
+  const installBtn = target.closest<HTMLElement>('.nav-install');
+  if (installBtn?.dataset.copyText) {
+    const text = installBtn.dataset.copyText;
+    copyText(text).then((ok) => {
+      if (ok) flashLabel(installBtn, '已复制 ✓');
+    });
+  }
+});
+
+// Tabs — mouse + keyboard (arrow keys), roving tabindex
+const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.code-tab'));
+const panels = Array.from(document.querySelectorAll<HTMLElement>('.code-panel'));
+
+function selectTab(index: number, focus = false): void {
+  tabs.forEach((tab, i) => {
+    const active = i === index;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    if (focus && active) tab.focus();
+  });
+  panels.forEach((panel, i) => {
+    const active = i === index;
+    panel.classList.toggle('active', active);
+    panel.toggleAttribute('hidden', !active);
   });
 }
 
-// Copy install
-function copyInstall() {
-  navigator.clipboard.writeText('npm install @chenglou/pretext').then(() => {
-    const el = document.querySelector('.nav-install');
-    const orig = el.textContent;
-    el.textContent = '已复制 ✓';
-    setTimeout(() => el.textContent = orig, 1500);
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectTab(i));
+  tab.addEventListener('keydown', (event) => {
+    let next: number | null = null;
+    if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    if (next !== null) {
+      event.preventDefault();
+      selectTab(next, true);
+    }
   });
-}
+});
 
 // Scroll reveal
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-// Inline HTML handlers need these on the global object (module scope hides them).
-Object.assign(window, { switchTab, copyCode, copyInstall })
+// Load display/mono web fonts after first paint so text renders immediately.
+if (document.fonts?.load) {
+  requestIdleCallback(() => {
+    void document.fonts.load('700 1rem "Space Grotesk"');
+    void document.fonts.load('500 1rem "JetBrains Mono"');
+  }, { timeout: 2000 });
+}

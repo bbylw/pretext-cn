@@ -11,6 +11,9 @@
     "check": "vp check"
   },
   "devDependencies": {
+    "svgo": "^4.1.0",
+    "terser": "^5.51.4",
+    "vite-plugin-image-optimizer": "^2.0.3",
     "vite-plus": "^1.10.0"
   }
 }

@@ -22,6 +22,14 @@
 
 html { scroll-behavior: smooth; }
 
+section[id] { scroll-margin-top: 76px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 body {
   font-family: var(--font-body);
   background: var(--bg);
@@ -105,7 +113,8 @@ nav .container {
   padding: 0.4rem 1rem;
   border: 1px solid var(--border);
   border-radius: 6px;
-  color: var(--accent) !important;
+  color: var(--accent);
+  background: transparent;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -145,7 +154,7 @@ nav .container {
 .hero h1 {
   font-family: var(--font-display);
   font-size: clamp(3rem, 6vw, 5rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.04em;
   margin-bottom: 1.5rem;
@@ -229,12 +238,13 @@ nav .container {
   line-height: 1.9;
   color: var(--text-secondary);
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
-.canvas-body .kw { color: var(--accent); }
-.canvas-body .fn { color: var(--blue); }
-.canvas-body .str { color: var(--green); }
-.canvas-body .cm { color: #555; font-style: italic; }
-.canvas-body .num { color: var(--accent-light); }
+.canvas-body .kw, pre .kw { color: var(--accent); }
+.canvas-body .fn, pre .fn { color: var(--blue); }
+.canvas-body .str, pre .str { color: var(--green); }
+.canvas-body .cm, pre .cm { color: #555; font-style: italic; }
+.canvas-body .num, pre .num { color: var(--accent-light); }
 
 /* Floating badges on hero visual */
 .float-badge {
@@ -402,6 +412,7 @@ section { padding: 6rem 0; }
 .code-tab:hover { color: var(--text); }
 .code-panel {
   display: none;
+  min-width: 0;
   animation: fadeIn 0.3s var(--ease-out);
 }
 .code-panel.active { display: block; }
@@ -412,6 +423,8 @@ section { padding: 6rem 0; }
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
 }
 .code-header {
   padding: 0.75rem 1.25rem;
@@ -439,17 +452,27 @@ section { padding: 6rem 0; }
 .code-copy:hover { border-color: var(--accent); color: var(--accent); }
 pre {
   padding: 1.5rem;
-  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.8;
   color: var(--text-secondary);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
-pre .kw { color: var(--accent); }
-pre .fn { color: var(--blue); }
-pre .str { color: var(--green); }
-pre .cm { color: #555; font-style: italic; }
-pre .num { color: var(--accent-light); }
+/* Inline code in prose */
+.ic { font-family: var(--font-mono); color: var(--accent); }
+.ic-box {
+  font-family: var(--font-mono);
+  background: var(--surface);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
 pre .type { color: #b898c9; }
 
 /* ── Use cases ── */
@@ -471,7 +494,7 @@ pre .type { color: #b898c9; }
   content: attr(data-num);
   font-family: var(--font-display);
   font-size: 3rem;
-  font-weight: 900;
+  font-weight: 700;
   position: absolute;
   top: 1rem;
   right: 1.5rem;
@@ -577,9 +600,11 @@ footer {
 
 /* ── Scroll reveal ── */
 .reveal {
+  min-width: 0;
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: var(--d, 0s);
 }
 .reveal.visible {
   opacity: 1;
@@ -594,12 +619,22 @@ footer {
   .features-grid { grid-template-columns: 1fr; }
   .feature-card.wide { grid-column: span 1; }
   .usecases-grid { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
+  .nav-links { gap: 1rem; }
+  .nav-links > :not(.nav-install) { display: none; }
 }
 @media (max-width: 600px) {
   .hero { padding: 7rem 0 3rem; }
+  .hero h1 { font-size: 2.4rem; }
   .stats-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  .hero-visual { height: 300px; }
+  .hero-visual { height: 340px; }
+  .canvas-body { font-size: 0.72rem; padding: 1rem; line-height: 1.8; }
+  .float-badge { font-size: 0.7rem; padding: 0.4rem 0.7rem; max-width: 70%; }
+  .float-badge.perf { right: 8px; top: -12px; }
+  .float-badge.zero { left: 8px; bottom: 12px; }
+  .nav-install { font-size: 0.72rem; padding: 0.35rem 0.6rem; }
+  .code-tab { padding: 0.65rem 1rem; font-size: 0.8rem; }
+  pre { font-size: 0.78rem; padding: 1rem; line-height: 1.7; }
+  .container { padding: 0 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

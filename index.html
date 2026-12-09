@@ -4,8 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pretext — 纯 JS 多行文本测量与排版库</title>
+<meta name="description" content="Pretext 是纯 JavaScript/TypeScript 多行文本测量与排版库：快速、精确，支持所有语言，绕过 DOM 测量、零回流，可渲染到 DOM、Canvas 和 SVG。">
+<meta name="theme-color" content="#0c0c0f">
+<link rel="canonical" href="https://pretext.ndjp.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pretext 中文站">
+<meta property="og:title" content="Pretext — 纯 JS 多行文本测量与排版库">
+<meta property="og:description" content="快速、精确的多行文本测量与排版，支持所有语言，零 DOM 回流。">
+<meta property="og:url" content="https://pretext.ndjp.net/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
@@ -22,8 +32,8 @@
       <a href="#usage">用法</a>
       <a href="#api">API</a>
       <a href="#notes">注意事项</a>
-      <a href="https://github.com/chenglou/pretext" target="_blank">GitHub</a>
-      <a class="nav-install" onclick="copyInstall()" title="点击复制">npm i @chenglou/pretext</a>
+      <a href="https://github.com/chenglou/pretext" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" class="nav-install" data-copy-text="npm install @chenglou/pretext" title="点击复制安装命令" aria-label="复制安装命令 npm i @chenglou/pretext">npm i @chenglou/pretext</button>
     </div>
   </div>
 </nav>
@@ -43,10 +53,10 @@
         </p>
         <div class="hero-actions">
           <a href="#usage" class="btn-primary">快速开始 →</a>
-          <a href="https://chenglou.me/pretext/" target="_blank" class="btn-secondary">在线演示</a>
+          <a href="https://chenglou.me/pretext/" target="_blank" rel="noopener noreferrer" class="btn-secondary">在线演示</a>
         </div>
       </div>
-      <div class="hero-visual reveal" style="transition-delay: 0.15s;">
+      <div class="hero-visual reveal" style="--d:0.15s">
         <div class="hero-canvas">
           <div class="canvas-bar">
             <span class="canvas-dot"></span>
@@ -102,38 +112,38 @@
     <div class="reveal">
       <div class="section-label">核心特性</div>
       <h2 class="section-title">为什么选择 Pretext</h2>
-      <p class="section-desc">绕过 <code style="font-family:var(--font-mono);background:var(--surface);padding:0.15rem 0.4rem;border-radius:4px;font-size:0.9rem;color:var(--accent);">getBoundingClientRect</code> 和 <code style="font-family:var(--font-mono);background:var(--surface);padding:0.15rem 0.4rem;border-radius:4px;font-size:0.9rem;color:var(--accent);">offsetHeight</code>，以浏览器自身的字体引擎作为基准真值。</p>
+      <p class="section-desc">绕过 <code class="ic-box">getBoundingClientRect</code> 和 <code class="ic-box">offsetHeight</code>，以浏览器自身的字体引擎作为基准真值。</p>
     </div>
     <div class="features-grid">
       <div class="feature-card wide reveal">
         <div class="feature-icon">📐</div>
         <h3>零回流文本测量</h3>
-        <p>不依赖任何 DOM 测量 API。<code style="font-family:var(--font-mono);color:var(--accent);">prepare()</code> 一次预计算，<code style="font-family:var(--font-mono);color:var(--accent);">layout()</code> 纯算术复用——窗口大小变化时只需重新调用 layout()，无需重新 prepare。</p>
+        <p>不依赖任何 DOM 测量 API。<code class="ic">prepare()</code> 一次预计算，<code class="ic">layout()</code> 纯算术复用——窗口大小变化时只需重新调用 layout()，无需重新 prepare。</p>
       </div>
-      <div class="feature-card reveal" style="transition-delay:0.08s;">
+      <div class="feature-card reveal" style="--d:0.08s">
         <div class="feature-icon">🌍</div>
         <h3>全语言支持</h3>
         <p>中文、阿拉伯语、Emoji、混合双向文本……你能想到的所有语言和文字系统，并针对特定浏览器怪异行为做了处理。</p>
       </div>
-      <div class="feature-card reveal" style="transition-delay:0.1s;">
+      <div class="feature-card reveal" style="--d:0.1s">
         <div class="feature-icon">🖼️</div>
         <h3>多渲染目标</h3>
         <p>渲染到 DOM、Canvas 和 SVG。手动排版每一行，自由控制输出方式。</p>
       </div>
-      <div class="feature-card reveal" style="transition-delay:0.12s;">
+      <div class="feature-card reveal" style="--d:0.12s">
         <div class="feature-icon">📦</div>
         <h3>精确虚拟化</h3>
         <p>无需估算和缓存的精确虚拟化/遮挡剔除。已知高度让你的滚动列表如丝般顺滑。</p>
       </div>
-      <div class="feature-card wide reveal" style="transition-delay:0.14s;">
+      <div class="feature-card wide reveal" style="--d:0.14s">
         <div class="feature-icon">🔧</div>
         <h3>灵活的排版 API</h3>
-        <p>从简单的高度测量到逐行排版，从固定宽度到变宽排版（文字环绕浮动图片），从全量行信息到仅行宽回调——API 覆盖从简到繁的所有场景。支持 <code style="font-family:var(--font-mono);color:var(--accent);">whiteSpace</code>、<code style="font-family:var(--font-mono);color:var(--accent);">wordBreak</code>、<code style="font-family:var(--font-mono);color:var(--accent);">letterSpacing</code> 选项。</p>
+        <p>从简单的高度测量到逐行排版，从固定宽度到变宽排版（文字环绕浮动图片），从全量行信息到仅行宽回调——API 覆盖从简到繁的所有场景。支持 <code class="ic">whiteSpace</code>、<code class="ic">wordBreak</code>、<code class="ic">letterSpacing</code> 选项。</p>
       </div>
-      <div class="feature-card reveal" style="transition-delay:0.16s;">
+      <div class="feature-card reveal" style="--d:0.16s">
         <div class="feature-icon">🧩</div>
         <h3>富文本行内排版</h3>
-        <p>混合字体、代码片段、@提及、徽章和图片都能排进同一段文本，使用 <code style="font-family:var(--font-mono);color:var(--accent);">@chenglou/pretext/rich-inline</code>。</p>
+        <p>混合字体、代码片段、@提及、徽章和图片都能排进同一段文本，使用 <code class="ic">@chenglou/pretext/rich-inline</code>。</p>
       </div>
     </div>
   </div>
@@ -152,15 +162,15 @@
         <h3>精确虚拟化 / 遮挡剔除</h3>
         <p>无需估算行高、无需缓存，直接拿到精确高度用于虚拟滚动列表。</p>
       </div>
-      <div class="usecase-card reveal" data-num="02" style="transition-delay:0.06s;">
+      <div class="usecase-card reveal" data-num="02" style="--d:0.06s">
         <h3>高级自定义布局</h3>
         <p>瀑布流、JS 驱动的类 flexbox 实现、无需 CSS hack 即可微调布局值。</p>
       </div>
-      <div class="usecase-card reveal" data-num="03" style="transition-delay:0.1s;">
+      <div class="usecase-card reveal" data-num="03" style="--d:0.1s">
         <h3>开发阶段 AI 验证</h3>
         <p>AI 时代自动验证按钮文字不会溢出到下一行，无需打开浏览器。</p>
       </div>
-      <div class="usecase-card reveal" data-num="04" style="transition-delay:0.14s;">
+      <div class="usecase-card reveal" data-num="04" style="--d:0.14s">
         <h3>防止布局偏移</h3>
         <p>新文本加载前即可知道高度，便于重新锚定滚动位置、消除 CLS。</p>
       </div>
@@ -178,19 +188,19 @@
     </div>
 
     <div class="reveal">
-      <div class="code-tabs">
-        <button class="code-tab active" onclick="switchTab(0)">场景一：测量高度</button>
-        <button class="code-tab" onclick="switchTab(1)">场景二：手动排版</button>
-        <button class="code-tab" onclick="switchTab(2)">逐行变宽排版</button>
-        <button class="code-tab" onclick="switchTab(3)">收缩包裹</button>
-        <button class="code-tab" onclick="switchTab(4)">富文本行内</button>
+      <div class="code-tabs" role="tablist" aria-label="代码示例">
+        <button type="button" class="code-tab active" role="tab" id="tab-0" data-tab="0" aria-selected="true" aria-controls="panel-0">场景一：测量高度</button>
+        <button type="button" class="code-tab" role="tab" id="tab-1" data-tab="1" aria-selected="false" aria-controls="panel-1" tabindex="-1">场景二：手动排版</button>
+        <button type="button" class="code-tab" role="tab" id="tab-2" data-tab="2" aria-selected="false" aria-controls="panel-2" tabindex="-1">逐行变宽排版</button>
+        <button type="button" class="code-tab" role="tab" id="tab-3" data-tab="3" aria-selected="false" aria-controls="panel-3" tabindex="-1">收缩包裹</button>
+        <button type="button" class="code-tab" role="tab" id="tab-4" data-tab="4" aria-selected="false" aria-controls="panel-4" tabindex="-1">富文本行内</button>
       </div>
 
-      <div class="code-panel active" id="panel-0">
+      <div class="code-panel active" id="panel-0" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
         <div class="code-block">
           <div class="code-header">
             <span class="code-lang">TypeScript</span>
-            <button class="code-copy" onclick="copyCode(this)">复制</button>
+            <button type="button" class="code-copy" data-copy-code aria-label="复制代码">复制</button>
           </div>
 <pre><span class="kw">import</span> { prepare, layout } <span class="kw">from</span> <span class="str">'@chenglou/pretext'</span>
 
@@ -212,11 +222,11 @@
         </div>
       </div>
 
-      <div class="code-panel" id="panel-1">
+      <div class="code-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0" hidden>
         <div class="code-block">
           <div class="code-header">
             <span class="code-lang">TypeScript</span>
-            <button class="code-copy" onclick="copyCode(this)">复制</button>
+            <button type="button" class="code-copy" data-copy-code aria-label="复制代码">复制</button>
           </div>
 <pre><span class="kw">import</span> { prepareWithSegments, layoutWithLines } <span class="kw">from</span> <span class="str">'@chenglou/pretext'</span>
 
@@ -234,11 +244,11 @@
         </div>
       </div>
 
-      <div class="code-panel" id="panel-2">
+      <div class="code-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
         <div class="code-block">
           <div class="code-header">
             <span class="code-lang">TypeScript — 文字环绕浮动图片</span>
-            <button class="code-copy" onclick="copyCode(this)">复制</button>
+            <button type="button" class="code-copy" data-copy-code aria-label="复制代码">复制</button>
           </div>
 <pre><span class="kw">import</span> { layoutNextLineRange, materializeLineRange } <span class="kw">from</span> <span class="str">'@chenglou/pretext'</span>
 
@@ -260,11 +270,11 @@
         </div>
       </div>
 
-      <div class="code-panel" id="panel-3">
+      <div class="code-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
         <div class="code-block">
           <div class="code-header">
             <span class="code-lang">TypeScript — 多行收缩包裹</span>
-            <button class="code-copy" onclick="copyCode(this)">复制</button>
+            <button type="button" class="code-copy" data-copy-code aria-label="复制代码">复制</button>
           </div>
 <pre><span class="kw">import</span> { measureLineStats, measureNaturalWidth, walkLineRanges } <span class="kw">from</span> <span class="str">'@chenglou/pretext'</span>
 
@@ -283,11 +293,11 @@
         </div>
       </div>
 
-      <div class="code-panel" id="panel-4">
+      <div class="code-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
         <div class="code-block">
           <div class="code-header">
             <span class="code-lang">TypeScript — 富文本行内</span>
-            <button class="code-copy" onclick="copyCode(this)">复制</button>
+            <button type="button" class="code-copy" data-copy-code aria-label="复制代码">复制</button>
           </div>
 <pre><span class="kw">import</span> { materializeRichInlineLineRange, prepareRichInline, walkRichInlineLineRanges } <span class="kw">from</span> <span class="str">'@chenglou/pretext/rich-inline'</span>
 
@@ -322,7 +332,7 @@
 
       <div class="api-card">
         <div class="api-signature">prepare(text, font, options?) → PreparedText</div>
-        <p>一次性文本分析 + 测量。规范化空白字符、在断行机会处分段、用 canvas 测量分段宽度。返回不透明句柄。<code style="font-family:var(--font-mono);color:var(--accent);">font</code> 格式同 canvas context，如 <code style="font-family:var(--font-mono);color:var(--accent);">16px Inter</code>。options 支持 <code style="font-family:var(--font-mono);color:var(--accent);">whiteSpace</code>、<code style="font-family:var(--font-mono);color:var(--accent);">wordBreak</code>、<code style="font-family:var(--font-mono);color:var(--accent);">letterSpacing</code>。</p>
+        <p>一次性文本分析 + 测量。规范化空白字符、在断行机会处分段、用 canvas 测量分段宽度。返回不透明句柄。<code class="ic">font</code> 格式同 canvas context，如 <code class="ic">16px Inter</code>。options 支持 <code class="ic">whiteSpace</code>、<code class="ic">wordBreak</code>、<code class="ic">letterSpacing</code>。</p>
       </div>
       <div class="api-card">
         <div class="api-signature">layout(prepared, maxWidth, lineHeight) → { height, lineCount }</div>
@@ -395,7 +405,7 @@
       </div>
       <div class="api-card">
         <div class="api-signature">setLocale(locale?) → void</div>
-        <p>为后续的 prepare()、prepareWithSegments() 和 prepareRichInline() 设置语言环境。默认使用页面语言（<code style="font-family:var(--font-mono);color:var(--accent);">&lt;html lang&gt;</code>）。Worker 中没有 <code style="font-family:var(--font-mono);color:var(--accent);">&lt;html lang&gt;</code>，请传入页面的 <code style="font-family:var(--font-mono);color:var(--accent);">document.documentElement.lang</code>。内部也会调用 clearCache()。不影响已有的预处理状态。</p>
+        <p>为后续的 prepare()、prepareWithSegments() 和 prepareRichInline() 设置语言环境。默认使用页面语言（<code class="ic">&lt;html lang&gt;</code>）。Worker 中没有 <code class="ic">&lt;html lang&gt;</code>，请传入页面的 <code class="ic">document.documentElement.lang</code>。内部也会调用 clearCache()。不影响已有的预处理状态。</p>
       </div>
     </div>
   </div>
@@ -432,9 +442,9 @@
         Pretext — Sebastian Markbage 十年前通过 text-layout 最早播下了种子
       </div>
       <div class="footer-links">
-        <a href="https://github.com/chenglou/pretext" target="_blank">GitHub</a>
-        <a href="https://chenglou.me/pretext/" target="_blank">演示</a>
-        <a href="https://github.com/chenglou/pretext/blob/main/DEVELOPMENT.md" target="_blank">开发文档</a>
+        <a href="https://github.com/chenglou/pretext" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://chenglou.me/pretext/" target="_blank" rel="noopener noreferrer">演示</a>
+        <a href="https://github.com/chenglou/pretext/blob/main/DEVELOPMENT.md" target="_blank" rel="noopener noreferrer">开发文档</a>
       </div>
     </div>
   </div>
