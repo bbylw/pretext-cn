@@ -81,6 +81,28 @@ tabs.forEach((tab, i) => {
   });
 });
 
+// Nav shadow after scroll
+const nav = document.querySelector('nav');
+const setNavShadow = (): void => { nav?.classList.toggle('scrolled', window.scrollY > 8); };
+window.addEventListener('scroll', setNavShadow, { passive: true });
+setNavShadow();
+
+// Highlight the nav link for the section in view
+const navMap = new Map<string, HTMLAnchorElement>();
+document.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]').forEach((a) => {
+  navMap.set(a.getAttribute('href') ?? '', a);
+});
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    navMap.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+['features', 'usage', 'api', 'notes'].forEach((id) => {
+  const s = document.getElementById(id);
+  if (s) sectionObserver.observe(s);
+});
+
 // Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((e) => {

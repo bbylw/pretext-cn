@@ -6,6 +6,7 @@
 <title>Pretext — 纯 JS 多行文本测量与排版库</title>
 <meta name="description" content="Pretext 是纯 JavaScript/TypeScript 多行文本测量与排版库：快速、精确，支持所有语言，绕过 DOM 测量、零回流，可渲染到 DOM、Canvas 和 SVG。">
 <meta name="theme-color" content="#0c0c0f">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://pretext.ndjp.net/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pretext 中文站">
@@ -17,16 +18,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/src/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
 <!-- Navigation -->
 <nav>
   <div class="container">
-    <div class="nav-logo">
-      <span class="dot"></span>
+    <a class="nav-logo" href="#" aria-label="Pretext 首页">
+      <span class="dot" aria-hidden="true"></span>
       Pretext
-    </div>
+    </a>
     <div class="nav-links">
       <a href="#features">特性</a>
       <a href="#usage">用法</a>
@@ -58,7 +60,7 @@
       </div>
       <div class="hero-visual reveal" style="--d:0.15s">
         <div class="hero-canvas">
-          <div class="canvas-bar">
+          <div class="canvas-bar" aria-hidden="true">
             <span class="canvas-dot"></span>
             <span class="canvas-dot"></span>
             <span class="canvas-dot"></span>
@@ -116,32 +118,32 @@
     </div>
     <div class="features-grid">
       <div class="feature-card wide reveal">
-        <div class="feature-icon">📐</div>
+        <div class="feature-icon" aria-hidden="true">📐</div>
         <h3>零回流文本测量</h3>
         <p>不依赖任何 DOM 测量 API。<code class="ic">prepare()</code> 一次预计算，<code class="ic">layout()</code> 纯算术复用——窗口大小变化时只需重新调用 layout()，无需重新 prepare。</p>
       </div>
       <div class="feature-card reveal" style="--d:0.08s">
-        <div class="feature-icon">🌍</div>
+        <div class="feature-icon" aria-hidden="true">🌍</div>
         <h3>全语言支持</h3>
         <p>中文、阿拉伯语、Emoji、混合双向文本……你能想到的所有语言和文字系统，并针对特定浏览器怪异行为做了处理。</p>
       </div>
       <div class="feature-card reveal" style="--d:0.1s">
-        <div class="feature-icon">🖼️</div>
+        <div class="feature-icon" aria-hidden="true">🖼️</div>
         <h3>多渲染目标</h3>
         <p>渲染到 DOM、Canvas 和 SVG。手动排版每一行，自由控制输出方式。</p>
       </div>
       <div class="feature-card reveal" style="--d:0.12s">
-        <div class="feature-icon">📦</div>
+        <div class="feature-icon" aria-hidden="true">📦</div>
         <h3>精确虚拟化</h3>
         <p>无需估算和缓存的精确虚拟化/遮挡剔除。已知高度让你的滚动列表如丝般顺滑。</p>
       </div>
       <div class="feature-card wide reveal" style="--d:0.14s">
-        <div class="feature-icon">🔧</div>
+        <div class="feature-icon" aria-hidden="true">🔧</div>
         <h3>灵活的排版 API</h3>
         <p>从简单的高度测量到逐行排版，从固定宽度到变宽排版（文字环绕浮动图片），从全量行信息到仅行宽回调——API 覆盖从简到繁的所有场景。支持 <code class="ic">whiteSpace</code>、<code class="ic">wordBreak</code>、<code class="ic">letterSpacing</code> 选项。</p>
       </div>
       <div class="feature-card reveal" style="--d:0.16s">
-        <div class="feature-icon">🧩</div>
+        <div class="feature-icon" aria-hidden="true">🧩</div>
         <h3>富文本行内排版</h3>
         <p>混合字体、代码片段、@提及、徽章和图片都能排进同一段文本，使用 <code class="ic">@chenglou/pretext/rich-inline</code>。</p>
       </div>

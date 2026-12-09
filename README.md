@@ -1,18 +1,3 @@
-# Pretext 中文站
-
-[Pretext](https://github.com/chenglou/pretext) 的中文翻译与介绍站点。内容跟随上游 README 更新。
-
-本站技术栈：Vite+（`vite-plus`）+ pnpm。
-
-```sh
-pnpm install
-pnpm dev      # 本地开发
-pnpm build    # 构建到 dist/
-pnpm preview  # 预览构建结果
-```
-
----
-
 # Pretext
 
 纯 JavaScript/TypeScript 多行文本测量与排版库。快速、精确，支持你甚至不知道存在的各种语言。可渲染到 DOM、Canvas 和 SVG。
